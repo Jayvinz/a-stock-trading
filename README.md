@@ -35,6 +35,31 @@ export A_STOCK_CLI_BIN=/path/to/a-stock-cli
 
 本地数据目录：`A_STOCK_TRADING_DATA_DIR` 可覆盖；默认 Windows `%LOCALAPPDATA%\a-stock-trading\`，Unix `$XDG_DATA_HOME/a-stock-trading/` 或 `~/.local/share/a-stock-trading/`。内含 `trading.db`（SQLite WAL）与 `reports/`（单文件 HTML，离线可开、无脚本/外链，深色模式与 A4 打印，账号/姓名默认脱敏）。
 
+## 下载二进制
+
+预编译的 `a-stock-cli` 发布在本仓库 [Releases](https://github.com/Jayvinz/a-stock-trading/releases/latest)：Windows x64 zip、Linux x86_64 tar.gz、macOS arm64 tar.gz，以及 `SHA256SUMS.txt`。
+
+```bash
+# Windows (PowerShell)
+Expand-Archive a-stock-cli-v*-windows-x86_64.zip -DestinationPath "$env:LOCALAPPDATA\a-stock-cli"
+# 将 a-stock-cli.exe 所在目录加入 PATH
+
+# Linux / macOS
+tar -xzf a-stock-cli-v*-linux-x86_64.tar.gz
+chmod +x a-stock-cli
+sudo mv a-stock-cli /usr/local/bin   # 或 ~/.local/bin
+```
+
+校验下载文件（与压缩包放在同一目录）：
+
+```bash
+sha256sum -c SHA256SUMS.txt
+```
+
+Windows PowerShell 用 `Get-FileHash .\a-stock-cli-v*-windows-x86_64.zip -Algorithm SHA256`，与 `SHA256SUMS.txt` 中的值比对。
+
+> `a-stock-cli` 源码为闭源，本仓库仅分发可执行文件；插件文件（`skills/`、`commands/`、`.mcp.json` 等）采用 MIT 许可。
+
 ## 安装
 
 ### Claude Code
