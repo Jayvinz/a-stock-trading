@@ -1,0 +1,17 @@
+{
+  "name": "a-stock-trading",
+  "version": "0.4.0",
+  "description": "A股只读交易助手：早盘持仓报告、盘后复盘、风险偏好检查、周期审计、对账、交易计划与券商状态管理。只读券商账户，不下单、不荐股、不预测。",
+  "author": {
+    "name": "a-stock-cli"
+  },
+  "mcpServers": {
+    "a-stock-trading": {
+      "command": "${A_STOCK_CLI_BIN:-a-stock-cli}",
+      "args": ["mcp"],
+      "env": {
+        "DZH_LOG": "warn"
+      }
+    }
+  }
+}

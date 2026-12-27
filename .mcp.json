@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "a-stock-trading": {
+      "command": "${A_STOCK_CLI_BIN:-a-stock-cli}",
+      "args": ["mcp"],
+      "env": {
+        "DZH_LOG": "warn"
+      }
+    }
+  }
+}
