@@ -1,0 +1,14 @@
+* text=auto eol=lf
+
+# Windows executables are binary
+*.exe binary
+
+# Source / docs / config keep LF
+*.rs text eol=lf
+*.toml text eol=lf
+*.lock text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.txt text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
